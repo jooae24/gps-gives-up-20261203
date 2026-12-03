@@ -19,6 +19,10 @@ if (ENTRY.trim() !== ENTRY) {
 }
 // A doubled space reads as a typo, not a navigation voice.
 if (/  /.test(ENTRY)) throw new Error("entry has a doubled space");
+// The brief rewards fresh wording: no recalculating, signal loss or fastest route.
+if (/recalculat|signal|fastest route/i.test(ENTRY)) {
+  throw new Error("entry leans on a stock GPS line");
+}
 if (!/arrived|destination/i.test(ENTRY)) {
   // The brief demands the GPS giving up on you: the device must speak it.
   throw new Error("entry should read as the GPS giving up on you");
